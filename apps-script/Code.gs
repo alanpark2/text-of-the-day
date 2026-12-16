@@ -1,7 +1,8 @@
 /**
  * Library lunch text of the day.
  *
- * Bound to the Google Sheet (Extensions → Apps Script). Deploy as a web app:
+ * Reads spreadsheet 1ZCqAVDprxSWNnJGzHRjzAf6wW4gQNVS-mQ6kBO-g7eo.
+ * Push changes with `npm run script:push` (clasp). Deploy as a web app:
  * Execute as me, Who has access: Anyone. Set script property LUNCH_TOKEN.
  * The phone calls /exec?token=... because Apps Script cannot see custom headers.
  *
@@ -16,7 +17,12 @@
  *   2026-12-21 -> index 0 "one"
  */
 
+var SPREADSHEET_ID = "1ZCqAVDprxSWNnJGzHRjzAf6wW4gQNVS-mQ6kBO-g7eo";
 var SKIP_VALUES = { no: true, false: true, "0": true, n: true };
+
+function spreadsheet_() {
+  return SpreadsheetApp.openById(SPREADSHEET_ID);
+}
 
 function doGet(e) {
   var expected = PropertiesService.getScriptProperties().getProperty("LUNCH_TOKEN") || "";
@@ -44,11 +50,16 @@ function json_(value) {
 }
 
 function buildPayload_() {
-  var spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-  if (!spreadsheet) {
+  var spreadsheet;
+  try {
+    spreadsheet = spreadsheet_();
+  } catch (err) {
     return {
       ok: false,
-      error: "Open this script from the spreadsheet with Extensions → Apps Script.",
+      error:
+        err && err.message
+          ? String(err.message)
+          : "The script could not open the spreadsheet. Confirm this Google account can edit it.",
     };
   }
 

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# clasp credentials (the script id in .clasp.json is not a secret)
+.clasprc.json

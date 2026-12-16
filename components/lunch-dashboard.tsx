@@ -248,14 +248,19 @@ function SetupPanel({ view, scriptSource }: { view: LunchView; scriptSource: str
         </CardHeader>
         <CardContent className="flex flex-col gap-3 text-sm">
           <ol className="list-decimal pl-5 flex flex-col gap-2">
-            <li>In the sheet, open Extensions → Apps Script and replace the sample code with the script below.</li>
-            <li>Save. Open Project Settings and add a script property named <code>LUNCH_TOKEN</code>. Use a long random value.</li>
+            <li>
+              The script is pushed to the Apps Script project on your sheet with clasp. Open Extensions → Apps
+              Script to confirm the code is there. If the editor is still empty, paste the script below once.
+            </li>
+            <li>Open Project Settings and add a script property named <code>LUNCH_TOKEN</code>. Use a long random value.</li>
             <li>
               Deploy → New deployment → Web app. Execute as <span className="font-medium">Me</span>. Who has
               access: <span className="font-medium">Anyone</span>. Authorize when Google asks.
             </li>
             <li>Copy the web app URL. It ends in <code>/exec</code>.</li>
-            <li>After you edit the script later, deploy a new version. An old deployment keeps the old code.</li>
+            <li>
+              After a clasp push, deploy a new version. An old deployment keeps the old code.
+            </li>
           </ol>
           <p>
             Apps Script cannot see a custom header, so the token travels on the URL as <code>?token=</code>.

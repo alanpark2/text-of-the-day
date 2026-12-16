@@ -8,7 +8,7 @@ A missed day moves on. After the last message, the list starts over.
 
 ## Sheet
 
-Create a spreadsheet with three tabs. Row 1 is the header. Data starts on row 2.
+The live spreadsheet is [Library lunch](https://docs.google.com/spreadsheets/d/1ZCqAVDprxSWNnJGzHRjzAf6wW4gQNVS-mQ6kBO-g7eo/edit). Row 1 is the header. Data starts on row 2.
 
 **Messages:** `message`, optional `active`. A blank active cell is included. `no`, `false`, `0`, or `n` skips the row.
 
@@ -22,12 +22,25 @@ Create a spreadsheet with three tabs. Row 1 is the header. Data starts on row 2.
 
 If `anchorDate` is missing, nothing is texted.
 
+## Clasp
+
+The Apps Script project id is `179lvnOV0LZlqDzSi53XE9AzMc9Za2K40-vzrB1F5f2BV9bQTwpvW4X3n`.
+
+After any change to `apps-script/`, push it:
+
+```bash
+npx clasp login
+npm run script:push
+```
+
+`clasp login` is once per machine. It writes `~/.clasprc.json`. Do not commit that file. `npm run script:push` runs `clasp push --force`. If a web app deployment already exists, redeploy it so the phone runs the new version.
+
 ## Script
 
 The phone cannot sign in to this site. A private site would answer MacroDroid with a sign-in page, so the phone calls a Google Apps Script attached to the spreadsheet instead.
 
-1. In the sheet, open **Extensions → Apps Script**.
-2. Paste [`apps-script/Code.gs`](apps-script/Code.gs) and save.
+1. In the sheet, open **Extensions → Apps Script**. The code is pushed there with clasp.
+2. If the editor is empty, paste [`apps-script/Code.gs`](apps-script/Code.gs) and save.
 3. In Project Settings, add a script property named `LUNCH_TOKEN`. Pick a long random value.
 4. **Deploy → New deployment → Web app.** Execute as **Me**. Who has access: **Anyone**.
 5. Copy the URL that ends in `/exec`.
