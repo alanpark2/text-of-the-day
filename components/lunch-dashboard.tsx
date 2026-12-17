@@ -315,41 +315,34 @@ function SetupPanel({ view, scriptSource }: { view: LunchView; scriptSource: str
 
       <Card>
         <CardHeader>
-          <CardTitle>4. Point MacroDroid at the script</CardTitle>
-          <CardDescription>
-            Keep the day and time trigger you already use. The phone has to be on.
-          </CardDescription>
+          <CardTitle>4. Import the macro</CardTitle>
+          <CardDescription>It runs at noon. The phone has to be on.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3 text-sm">
           <p>Use a current MacroDroid that has JSON Parse and Iterate Dictionary/Array.</p>
           <ol className="list-decimal pl-5 flex flex-col gap-2">
-            <li>HTTP Request, method GET. Turn on Block next action until complete.</li>
             <li>
-              URL: the script URL, then the token, then a value that changes every run so Google does not
-              reuse yesterday&apos;s answer. Put the date and time in from MacroDroid&apos;s magic-text picker
-              if a piece shows up blank.
+              Download{" "}
+              <a className="underline" href="/Library_Lunch_Texts.macro" download>
+                Library lunch texts
+              </a>{" "}
+              and import it in MacroDroid.
             </li>
-            <li>Save the response body to a string named <code>lunch_json</code> and the HTTP status to an integer named <code>http_code</code>.</li>
-            <li>Continue only when <code>http_code</code> is 200.</li>
-            <li>JSON Parse <code>lunch_json</code> into a dictionary named <code>lunch</code>.</li>
             <li>
-              Continue only when <code>{"{v=lunch[ok]}"}</code> is true and <code>{"{v=lunch[skip]}"}</code> is
-              false.
+              Open the macro&apos;s local variables. Set <code>lunch_token</code> to the same value as the
+              script property <code>LUNCH_TOKEN</code>.
             </li>
-            <li>Iterate the <code>phones</code> array inside <code>lunch</code>, not the whole dictionary.</li>
             <li>
-              Inside the loop, send an SMS to <code>{"{iterator_value}"}</code> with the message{" "}
-              <code>{"{v=lunch[message]}"}</code>, then wait 2 seconds.
+              <code>lunch_url</code> is already the web app address. If the script URL on this page is
+              different, paste that address into <code>lunch_url</code>.
             </li>
-            <li>End the loop.</li>
+            <li>Allow SMS when Android asks. On a phone with two SIMs, open Send SMS and pick the SIM.</li>
+            <li>Run it once with a single test number on the Phones tab before you add the full list.</li>
           </ol>
-          <p className="break-all rounded-lg bg-muted p-3 font-mono text-xs">
-            {macroUrl(scriptUrl)}
-          </p>
           <p>
-            <code>YOUR_TOKEN</code> stands in for <code>LUNCH_TOKEN</code>. The site never shows the real
-            token. Run the macro once against a single test number before the full list. A long list can
-            take a while because of the pause between texts.
+            A skip day and an empty phone list stay quiet. A notification appears only when the script
+            fails. Each text asks to be saved in the messaging app. Current MacroDroid builds ignore that
+            request, so confirm a test from the MacroDroid log if the thread stays empty.
           </p>
         </CardContent>
       </Card>
@@ -476,8 +469,3 @@ function messageBadge(message: LunchMessage, payload: LunchSuccess): string | nu
   return null;
 }
 
-function macroUrl(scriptUrl: string | null): string {
-  const base = scriptUrl ?? "https://script.google.com/macros/s/YOUR_DEPLOYMENT/exec";
-  const join = base.includes("?") ? "&" : "?";
-  return `${base}${join}token=YOUR_TOKEN&d={year}{month}{day}{hour}{minute}{second}`;
-}

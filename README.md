@@ -75,19 +75,14 @@ npm run build
 
 ## MacroDroid
 
-Keep your existing day and time trigger. The phone has to be on. Use a MacroDroid version that has JSON Parse and Iterate Dictionary/Array.
+Import [`public/Library_Lunch_Texts.macro`](public/Library_Lunch_Texts.macro). The site also offers that file on Setup. The phone has to be on at noon, and MacroDroid needs JSON Parse and Iterate Dictionary/Array.
 
-1. HTTP Request GET the script URL. Block the next action until it finishes.
-2. Add the token and a changing cache-buster:
+1. Import the file.
+2. In the macro's local variables, set `lunch_token` to the same value as the script property `LUNCH_TOKEN`.
+3. `lunch_url` is the web app address that ends in `/exec`. Change it if you deploy a new URL.
+4. Allow SMS when Android asks. On a phone with two SIMs, open the Send SMS action and pick the SIM.
+5. Run it once with a single test number before the full list.
 
-   `https://script.google.com/macros/s/…/exec?token=YOUR_TOKEN&d={year}{month}{day}{hour}{minute}{second}`
+The macro reads today's payload, texts `{lv=lunch[message]}` to each number in `phones`, and waits 2 seconds between texts. `skip: true` sends nothing and stays quiet. An empty phone list stays quiet. A notification appears only when the HTTP status is not 200 or `ok` is false.
 
-3. Save the body to `lunch_json` and the status to `http_code`.
-4. Continue only when `http_code` is 200.
-5. JSON Parse `lunch_json` into the dictionary `lunch`.
-6. Continue only when `{v=lunch[ok]}` is true and `{v=lunch[skip]}` is false.
-7. Iterate the `phones` array inside `lunch`.
-8. Send an SMS to `{iterator_value}` with message `{v=lunch[message]}`, then wait 2 seconds.
-9. End the loop.
-
-`phones` is an array of strings. `skip: true` means the macro should stop without sending.
+The Send SMS action asks MacroDroid to save each text in the messaging app. Current MacroDroid builds ignore that option, so a test may not show up as a conversation. The MacroDroid log still records each number.

@@ -1,0 +1,377 @@
+{
+  "macroExportVersion": 1,
+  "macro": {
+    "aiGenerated": 1,
+    "breakpoints": [],
+    "disabledTimestamp": 0,
+    "exportedActionBlocks": [],
+    "forceEvenIfNotEnabledTimestamp": 0,
+    "isActionBlock": false,
+    "isExtra": false,
+    "isFavourite": false,
+    "lastEditedTimestamp": 1765980000000,
+    "localVariables": [
+      {
+        "m_name": "lunch_url",
+        "m_type": 2,
+        "m_stringValue": "https://script.google.com/macros/s/AKfycbwd0xmISmNLhWSkf0mhgUWz2Wn74lqd07w6FvD9qfnQwy5fQCmjeriulCYSb3f-JJqR/exec",
+        "isLocal": true,
+        "isLocalVar": true
+      },
+      {
+        "m_name": "lunch_token",
+        "m_type": 2,
+        "m_stringValue": "PASTE_TOKEN_HERE",
+        "isLocal": true,
+        "isLocalVar": true
+      },
+      {
+        "m_name": "lunch_json",
+        "m_type": 2,
+        "m_stringValue": "",
+        "isLocal": true,
+        "isLocalVar": true
+      },
+      {
+        "m_name": "http_code",
+        "m_type": 1,
+        "m_intValue": 0,
+        "isLocal": true,
+        "isLocalVar": true
+      },
+      {
+        "m_name": "lunch",
+        "m_type": 4,
+        "dictionary": {
+          "entries": [],
+          "isArray": false
+        },
+        "isLocal": true,
+        "isLocalVar": true
+      }
+    ],
+    "localVarsAlphabetical": true,
+    "loggingLevel": 0,
+    "m_GUID": 0,
+    "m_actionList": [
+      {
+        "m_classType": "HttpRequestAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false,
+        "m_comment": "lunch_token must match the Apps Script property LUNCH_TOKEN. lunch_url is the web app URL that ends in /exec.",
+        "requestConfig": {
+          "allFilesAccessPath": "",
+          "allowAnyCertificate": false,
+          "basicAuthEnabled": false,
+          "basicAuthPassword": "",
+          "basicAuthUsername": "",
+          "blockNextAction": true,
+          "clientCertEnabled": false,
+          "clientCertKeyStoreDisplayName": "",
+          "clientCertKeyStoreUri": "",
+          "clientCertPassword": "",
+          "contentBodyDynamicFileName": "",
+          "contentBodyFileDisplayName": "",
+          "contentBodyFileUri": "",
+          "contentBodyFolderDisplayName": "",
+          "contentBodyFolderUri": "",
+          "contentBodySource": 0,
+          "contentBodyText": "",
+          "contentType": "",
+          "followRedirects": true,
+          "headerParams": [],
+          "localFileUri": "",
+          "maxTotalDurationSeconds": 120,
+          "prettifyJson": false,
+          "proxyEnabled": false,
+          "proxyHost": "",
+          "proxyPort": 8080,
+          "proxyType": 0,
+          "queryParams": [
+            {
+              "paramName": "token",
+              "paramValue": "{lv=lunch_token}"
+            },
+            {
+              "paramName": "d",
+              "paramValue": "{year}{month_digit}{dayofmonth}{hour_0}{minute}{second}"
+            }
+          ],
+          "requestTimeOutSeconds": 60,
+          "requestType": 0,
+          "responseVariableName": "lunch_json",
+          "returnCodeVariableName": "http_code",
+          "saveResponseAllFilesAccessPath": "",
+          "saveResponseFileName": "",
+          "saveResponseFolderPathDisplayName": "",
+          "saveResponseFolderPathUri": "",
+          "saveResponseType": 1,
+          "saveResponseUseAllFilesAccess": false,
+          "saveReturnCodeToVariable": true,
+          "saveReturnHeadersToVariable": false,
+          "urlToOpen": "{lv=lunch_url}",
+          "useAllFilesAccess": false,
+          "useLocalFileUri": false,
+          "useStaticContentBodyFile": true
+        }
+      },
+      {
+        "m_classType": "IfConditionAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [
+          {
+            "m_classType": "MacroDroidVariableConstraint",
+            "m_SIGUID": 0,
+            "m_constraintList": [],
+            "m_isDisabled": false,
+            "m_isOrCondition": false,
+            "disableLogging": false,
+            "m_variable": {
+              "m_name": "http_code",
+              "m_type": 1,
+              "isLocal": true,
+              "isLocalVar": true
+            },
+            "m_intValue": 200,
+            "m_intNotEqual": true,
+            "m_intGreaterThan": false,
+            "m_intLessThan": false
+          }
+        ],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false
+      },
+      {
+        "m_classType": "NotificationAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false,
+        "m_notificationSubject": "Lunch text did not send",
+        "m_notificationText": "The script did not answer. HTTP status {lv=http_code}.",
+        "m_overwriteExisting": true,
+        "m_priority": 1,
+        "disableHtml": true,
+        "iconType": 0,
+        "notificationIdString": "lunch-text-failed",
+        "showAsOverlayOption": 0
+      },
+      {
+        "m_classType": "ElseAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false
+      },
+      {
+        "m_classType": "JsonParseAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false,
+        "stringVarName": "lunch_json",
+        "dictionaryVarName": "lunch",
+        "parseColors": false
+      },
+      {
+        "m_classType": "IfConditionAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [
+          {
+            "m_classType": "MacroDroidVariableConstraint",
+            "m_SIGUID": 0,
+            "m_constraintList": [],
+            "m_isDisabled": false,
+            "m_isOrCondition": false,
+            "disableLogging": false,
+            "m_variable": {
+              "m_name": "lunch",
+              "m_type": 4,
+              "isLocal": true,
+              "isLocalVar": true
+            },
+            "dictionaryKeys": {
+              "keys": ["ok"]
+            },
+            "dictionaryType": 0,
+            "m_booleanValue": true
+          }
+        ],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false
+      },
+      {
+        "m_classType": "IfConditionAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [
+          {
+            "m_classType": "MacroDroidVariableConstraint",
+            "m_SIGUID": 0,
+            "m_constraintList": [],
+            "m_isDisabled": false,
+            "m_isOrCondition": false,
+            "disableLogging": false,
+            "m_variable": {
+              "m_name": "lunch",
+              "m_type": 4,
+              "isLocal": true,
+              "isLocalVar": true
+            },
+            "dictionaryKeys": {
+              "keys": ["skip"]
+            },
+            "dictionaryType": 0,
+            "m_booleanValue": false
+          }
+        ],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false
+      },
+      {
+        "m_classType": "IterateDictionaryAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false,
+        "variableName": "lunch",
+        "dictionaryKeys": {
+          "keys": ["phones"]
+        },
+        "isArray": true
+      },
+      {
+        "m_classType": "SendSMSAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false,
+        "m_contact": {
+          "m_id": "Hardwired_Number",
+          "m_lookupKey": "Hardwired_Number",
+          "m_name": "[Select Number]"
+        },
+        "m_number": "{iterator_value}",
+        "m_messageContent": "{lv=lunch[message]}",
+        "m_addToMessageLog": true,
+        "m_prePopulate": false,
+        "m_simId": 0
+      },
+      {
+        "m_classType": "LogAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false,
+        "m_logText": "Sent lunch text to {iterator_value}",
+        "logLevel": 20
+      },
+      {
+        "m_classType": "PauseAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false,
+        "m_delayInSeconds": 2,
+        "m_delayInMilliSeconds": 0,
+        "m_useAlarm": false
+      },
+      {
+        "m_classType": "EndLoopAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false
+      },
+      {
+        "m_classType": "EndIfAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false
+      },
+      {
+        "m_classType": "ElseAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false
+      },
+      {
+        "m_classType": "NotificationAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false,
+        "m_notificationSubject": "Lunch text did not send",
+        "m_notificationText": "The script did not return a lunch text. {lv=lunch[error]}",
+        "m_overwriteExisting": true,
+        "m_priority": 1,
+        "disableHtml": true,
+        "iconType": 0,
+        "notificationIdString": "lunch-text-failed",
+        "showAsOverlayOption": 0
+      },
+      {
+        "m_classType": "EndIfAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false
+      },
+      {
+        "m_classType": "EndIfAction",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false
+      }
+    ],
+    "m_category": "Library",
+    "m_completed": true,
+    "m_constraintList": [],
+    "m_description": "At noon, reads today's library lunch text from the Google Sheet and texts each active number. A skip day stays quiet. A notification appears only when the script fails.",
+    "m_descriptionOpen": false,
+    "m_enabled": true,
+    "m_excludeLog": false,
+    "m_headingColor": 0,
+    "m_isOrCondition": false,
+    "m_name": "Library lunch texts",
+    "m_triggerList": [
+      {
+        "m_classType": "TimerTrigger",
+        "m_SIGUID": 0,
+        "m_constraintList": [],
+        "m_isDisabled": false,
+        "m_isOrCondition": false,
+        "disableLogging": false,
+        "m_hour": 12,
+        "m_minute": 0,
+        "m_second": 0,
+        "m_daysOfWeek": [true, true, true, true, true, true, true],
+        "m_useAlarm": true,
+        "m_useVariable": false
+      }
+    ]
+  },
+  "globalVariables": [],
+  "userIcons": []
+}
